@@ -221,3 +221,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Healthcare Analytics Platform
+.venv/
+.env
+.env.*
+!.env.example
+profiles.yml
+*.duckdb
+*.duckdb.*
+target/
+dbt_packages/
+logs/
+data/raw/
+data/processed/
+
