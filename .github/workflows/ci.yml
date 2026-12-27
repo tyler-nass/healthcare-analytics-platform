@@ -1,0 +1,56 @@
+
+name: Healthcare Analytics CI
+
+# Validate the platform whenever code is pushed or a pull request
+# is submitted. Also support manually initiated validation runs.
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+
+    # Match the local Windows development environment for v1.0.
+    runs-on: windows-latest
+
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+          cache: pip
+
+      - name: Install project dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip check
+
+      - name: Execute healthcare analytics pipeline
+        run: python src/run_pipeline.py
+
+      - name: Preserve validated reporting and dbt artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: healthcare-analytics-results
+          path: |
+            data/processed/*.csv
+            dbt_healthcare/target/manifest.json
+            dbt_healthcare/target/run_results.json
+            dbt_healthcare/target/catalog.json
+            logs/pipeline.log
+          retention-days: 14
+          if-no-files-found: error

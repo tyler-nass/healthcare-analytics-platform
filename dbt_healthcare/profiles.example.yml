@@ -1,0 +1,12 @@
+# Portable DuckDB connection configuration.
+# The pipeline supplies the database path at runtime.
+
+dbt_healthcare:
+  target: dev
+
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('HEALTHCARE_DUCKDB_PATH') }}"
+      schema: main
+      threads: 1
