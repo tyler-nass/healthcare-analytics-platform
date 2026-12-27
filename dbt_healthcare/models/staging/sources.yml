@@ -29,3 +29,15 @@ sources:
 
       - name: reference_targets
         description: Service-line operational performance targets.
+        
+      - name: payroll
+        description: Synthetic weekly provider compensation and paid hours.
+
+      - name: claims
+        description: Simulated claims generated from completed encounters.
+
+      - name: payments
+        description: Simulated claim reimbursement transactions.
+
+      - name: budgets
+        description: Weekly provider revenue budgets based on baseline assumptions.

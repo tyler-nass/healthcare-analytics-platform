@@ -1,0 +1,87 @@
+
+version: 2
+
+models:
+  - name: stg_payments
+    description: Simulated reimbursement transactions.
+    columns:
+      - name: payment_id
+        data_tests: [unique, not_null]
+
+      - name: claim_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_claims')
+                field: claim_id
+
+  - name: fact_claims
+    description: Claim-level reimbursement and outstanding balances.
+    columns:
+      - name: claim_id
+        data_tests: [unique, not_null]
+
+      - name: encounter_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fact_encounters')
+                field: encounter_id
+
+      - name: claim_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['paid', 'partial', 'open']
+
+      - name: expected_reimbursement
+        data_tests: [not_null]
+
+      - name: amount_collected
+        data_tests: [not_null]
+
+  - name: mart_workforce_week
+    description: Weekly provider productivity and payroll efficiency.
+    columns:
+      - name: provider_id
+        data_tests: [not_null]
+
+      - name: week_start
+        data_tests: [not_null]
+
+      - name: paid_hours
+        description: Simulated weekly paid hours.
+        data_tests: [not_null]
+
+      - name: payroll_cost
+        data_tests: [not_null]
+
+      - name: productivity_rate
+        description: Direct patient hours divided by simulated paid hours.
+
+  - name: mart_financial_week
+    description: >
+      Provider-week financial performance with collections attributed
+      to original service dates rather than payment dates.
+
+    columns:
+      - name: provider_id
+        data_tests: [not_null]
+
+      - name: week_start
+        data_tests: [not_null]
+
+      - name: estimated_revenue_budget
+        data_tests: [not_null]
+
+      - name: expected_reimbursement
+        data_tests: [not_null]
+
+      - name: estimated_revenue_less_provider_payroll
+        description: >
+          Estimated revenue less provider payroll, excluding
+          other costs. This is not net operating profit.
