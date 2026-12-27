@@ -1,0 +1,60 @@
+
+version: 2
+
+models:
+  - name: stg_performance_targets
+    description: Service-line operational performance targets.
+    columns:
+      - name: service_line
+        data_tests: [unique, not_null]
+
+  - name: mart_provider_week
+    description: >
+      Weekly provider performance combining transactional
+      activity, capacity benchmarks and service-line targets.
+
+    columns:
+      - name: provider_id
+        description: Synthetic provider identifier.
+        data_tests: [not_null]
+
+      - name: week_start
+        description: Start date of the reporting week.
+        data_tests: [not_null]
+
+      - name: slot_utilization
+        description: Scheduled appointments divided by available slots.
+
+      - name: kept_rate
+        description: Completed visits divided by total appointments.
+
+      - name: no_show_rate
+        description: No-shows divided by standard scheduled appointments.
+
+      - name: clinical_utilization
+        description: >
+          Direct patient hours divided by scheduled clinical hours.
+          This is not a paid-hours productivity metric.
+
+      - name: estimated_net_revenue
+        description: Synthetic estimated revenue, not collected cash.
+
+  - name: mart_clinic_week
+    description: >
+      Weekly clinic performance with volume-weighted operational ratios.
+
+    columns:
+      - name: clinic
+        data_tests: [not_null]
+
+      - name: week_start
+        data_tests: [not_null]
+
+      - name: clinical_fte
+        description: Combined provider FTE for the reporting week.
+
+      - name: slot_utilization
+        description: Total scheduled appointments divided by available slots.
+
+      - name: estimated_net_revenue
+        description: Total estimated encounter revenue.

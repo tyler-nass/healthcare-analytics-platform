@@ -1,0 +1,119 @@
+
+version: 2
+
+models:
+  - name: dim_patient
+    description: One record per fictional patient.
+    columns:
+      - name: patient_id
+        description: Unique synthetic patient identifier.
+        data_tests: [unique, not_null]
+
+      - name: assigned_provider_id
+        description: Synthetic provider assignment.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_provider')
+                field: provider_id
+
+  - name: dim_provider
+    description: One record per synthetic healthcare provider.
+    columns:
+      - name: provider_id
+        description: Unique provider identifier.
+        data_tests: [unique, not_null]
+
+      - name: clinic
+        description: Clinic associated with the provider.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_clinic')
+                field: clinic
+
+      - name: service_line
+        data_tests: [not_null]
+
+  - name: dim_clinic
+    description: One record per healthcare clinic.
+    columns:
+      - name: clinic
+        description: Unique clinic name.
+        data_tests: [unique, not_null]
+
+  - name: fact_appointments
+    description: >
+      One record per appointment with additive measures
+      for operational performance reporting.
+
+    columns:
+      - name: appointment_id
+        data_tests: [unique, not_null]
+
+      - name: patient_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_patient')
+                field: patient_id
+
+      - name: provider_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_provider')
+                field: provider_id
+
+      - name: appointment_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - completed
+                  - no_show
+                  - late_cancel
+
+      - name: appointment_date
+        data_tests: [not_null]
+
+      - name: is_same_day_addon
+        data_tests: [not_null]
+
+  - name: fact_encounters
+    description: >
+      One record per completed encounter with clinical
+      duration and estimated financial measures.
+
+    columns:
+      - name: encounter_id
+        data_tests: [unique, not_null]
+
+      - name: appointment_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fact_appointments')
+                field: appointment_id
+
+      - name: provider_id
+        data_tests: [not_null]
+
+      - name: patient_id
+        data_tests: [not_null]
+
+      - name: direct_patient_minutes
+        data_tests: [not_null]
+
+      - name: gross_charge
+        data_tests: [not_null]
+
+      - name: estimated_net_revenue
+        data_tests: [not_null]

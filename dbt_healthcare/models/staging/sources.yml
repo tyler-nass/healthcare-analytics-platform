@@ -1,0 +1,31 @@
+
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: >
+      Synthetic healthcare source data loaded into DuckDB
+      by the Python ingestion pipelines.
+
+    tables:
+      - name: patients
+        description: Fictional patient population.
+
+      - name: appointments
+        description: One record per synthetic appointment.
+
+      - name: encounters
+        description: One record per completed appointment.
+
+      - name: reference_provider
+        description: Synthetic provider master data.
+
+      - name: reference_clinic
+        description: Synthetic clinic master data.
+
+      - name: reference_provider_week
+        description: Weekly operational reconciliation benchmarks.
+
+      - name: reference_targets
+        description: Service-line operational performance targets.

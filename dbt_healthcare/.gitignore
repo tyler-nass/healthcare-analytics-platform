@@ -1,5 +1,20 @@
+# Healthcare Analytics Platform
+# Local Python environment and credentials
+.venv/
+.env
+.env.*
+!.env.example
+profiles.yml
 
+# Local database files and transaction logs
+*.duckdb
+*.duckdb.*
+
+# Generated dbt artifacts
 target/
 dbt_packages/
 logs/
-.env
+
+# Generated synthetic datasets and reporting exports
+data/raw/
+data/processed/
