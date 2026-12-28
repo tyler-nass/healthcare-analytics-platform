@@ -54,3 +54,7 @@ jobs:
             logs/pipeline.log
           retention-days: 14
           if-no-files-found: error
+          
+      # Validate application-level analytics after building the warehouse.
+      - name: Test healthcare analytics tools
+        run: python -m unittest discover -s tests -v
