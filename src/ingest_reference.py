@@ -22,7 +22,7 @@ SOURCE_FILE = (
     PROJECT_ROOT
     / "data"
     / "reference"
-    / "Facktor_Synthetic_Health_Center_Operations.xlsx"
+    / "Synthetic_Healthcare_Data.xlsx"
 )
 
 DATABASE_PATH = PROJECT_ROOT / "dbt_healthcare" / "dev.duckdb"
